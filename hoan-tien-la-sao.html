@@ -31,5 +31,46 @@
 
   <p><a class="cta" href="https://sancashback.shop/bai-viet/hoan-tien-shopee-duoc-bao-nhieu">Đọc bản đầy đủ: hoàn tiền Shopee được bao nhiêu →</a></p>
 </div>
+<a class="sancashback-widget" href="https://sancashback.shop/deals">Deal Shopee hoàn tiền – Săn Cashback</a>
+<script async src="https://sancashback.shop/widget.js" data-type="deals" data-limit="6" data-sort="cashback"></script>
+<!-- Săn Cashback: thanh kêu gọi. Dán ngay trước </body> -->
+<script>
+(function () {
+  var KEY = 'scb_bar_hidden_until'
+  try { if (Date.now() < Number(localStorage.getItem(KEY) || 0)) return } catch (e) {}
+  var url = 'https://sancashback.shop/?utm_source=' + encodeURIComponent(location.hostname || 've-tinh') +
+    '&utm_medium=satellite&utm_campaign=cta-bar'
+  var bar = document.createElement('div')
+  bar.setAttribute('role', 'complementary')
+  bar.setAttribute('aria-label', 'Săn Cashback')
+  bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:2147483000;' +
+    'max-width:520px;margin:0 auto;display:flex;align-items:center;gap:10px;padding:10px 10px 10px 14px;border-radius:14px;' +
+    'background:#fff;color:#1f1f1f;border:1px solid #ffd9c7;box-shadow:0 8px 28px rgba(0,0,0,.16);' +
+    'font:14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif'
+  var text = document.createElement('span')
+  text.style.cssText = 'flex:1;min-width:0'
+  text.innerHTML = 'Mua Shopee được <b style="color:#a8360a">hoàn tiền</b> khi lấy link qua Săn Cashback.'
+  var a = document.createElement('a')
+  a.href = url
+  a.target = '_blank'
+  a.rel = 'noopener'
+  a.textContent = 'Lấy link hoàn'
+  a.style.cssText = 'flex:none;background:#d93d12;color:#fff;text-decoration:none;font-weight:700;padding:11px 14px;border-radius:10px;white-space:nowrap'
+  var close = document.createElement('button')
+  close.type = 'button'
+  close.setAttribute('aria-label', 'Đóng')
+  close.textContent = '×'
+  close.style.cssText = 'flex:none;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1;color:#777;cursor:pointer'
+  var pad = document.body.style.paddingBottom
+  document.body.style.paddingBottom = '96px'
+  close.onclick = function () {
+    bar.remove()
+    document.body.style.paddingBottom = pad
+    try { localStorage.setItem(KEY, String(Date.now() + 3 * 86400000)) } catch (e) {}
+  }
+  bar.appendChild(text); bar.appendChild(a); bar.appendChild(close)
+  document.body.appendChild(bar)
+})()
+</script>
 </body>
 </html>
